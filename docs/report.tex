@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+\title{Design and Implementation of a Minimax Game-Playing Agent}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textbf{Course:} Artificial Intelligence (MSc in Artificial Intelligence)\\
+\textbf{Instructor:} Dr. Natnael Argaw Wondimu\\
+\textbf{Topic:} Adversarial Search -- Minimax Algorithm
+
+\section{Introduction}
+This report documents the design and implementation of a Minimax-based agent for a two-player adversarial game. The goal is to demonstrate optimal decision-making under competition using game-tree search and a utility-driven evaluation of terminal outcomes. Tic-Tac-Toe was selected because it is deterministic, turn-based, zero-sum, and has perfect information, making it a clean, well-studied environment for Minimax.
+
+\section{Game Selection and Properties}
+\textbf{Game:} Tic-Tac-Toe (3x3)
+
+\textbf{Properties:}
+\begin{itemize}[leftmargin=*]
+  \item Deterministic: no randomness in transitions.
+  \item Turn-based: exactly one player acts each turn.
+  \item Zero-sum: one player's win is the other's loss.
+  \item Perfect information: all states are fully observable.
+\end{itemize}
+
+These properties match the theoretical requirements for classical Minimax.
+
+\section{Game Representation}
+\subsection{State Representation}
+A state is a 9-cell board represented as a list of 9 characters: \texttt{"X"}, \texttt{"O"}, or space for empty. Index mapping is row-major:
+\begin{verbatim}
+0 1 2
+3 4 5
+6 7 8
+\end{verbatim}
+
+\subsection{Actions}
+Legal actions are all empty positions. An action places the current player's symbol in one empty cell.
+
+\subsection{Terminal States}
+A state is terminal if:
+\begin{itemize}[leftmargin=*]
+  \item A player has three in a row (win), or
+  \item All cells are filled (draw).
+\end{itemize}
+
+\subsection{Utility Function}
+Utilities are defined from the AI player's perspective:
+\begin{itemize}[leftmargin=*]
+  \item Win: +1
+  \item Loss: -1
+  \item Draw: 0
+\end{itemize}
+
+\section{Minimax Algorithm}
+Minimax recursively evaluates game states by assuming both players play optimally.
+\begin{itemize}[leftmargin=*]
+  \item The \textbf{maximizer} (AI) chooses moves to maximize utility.
+  \item The \textbf{minimizer} (human) chooses moves to minimize utility.
+\end{itemize}
+
+\subsection{Alpha-Beta Pruning (Optional Enhancement)}
+Alpha-beta pruning is included to reduce the number of evaluated nodes without changing the final decision. This accelerates search by pruning branches that cannot affect the final outcome.
+
+\subsection{Performance Metrics}
+The agent counts the number of expanded nodes per AI move. This provides a simple measure of search effort and allows comparison between plain Minimax and alpha-beta pruning.
+
+\section{Human-Agent Interaction}
+The system includes a command-line interface that:
+\begin{itemize}[leftmargin=*]
+  \item Prompts the user to choose symbol (X/O).
+  \item Allows the user to choose who starts.
+  \item Validates input and rejects invalid moves.
+  \item Displays the board after each move.
+  \item Announces win, loss, or draw.
+\end{itemize}
+
+\section{Design Choices and Challenges}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Tic-Tac-Toe} was selected to ensure clarity of Minimax correctness and ease of verification.
+  \item \textbf{Deterministic policy} for tie-breaking: when multiple moves have the same utility, the agent chooses the smallest index (deterministic and testable).
+  \item \textbf{Alpha-beta pruning} was enabled by default to reduce unnecessary expansions.
+  \item \textbf{Validation} required careful handling of terminal checks and input constraints.
+\end{itemize}
+
+\section{Results}
+With optimal play, the agent does not lose. In many cases it wins if the human makes a sub-optimal move. The implementation satisfies all technical requirements:
+\begin{itemize}[leftmargin=*]
+  \item Formal state, actions, terminal tests, and utility are defined.
+  \item Minimax is correctly implemented with max/min recursion.
+  \item Human interaction is functional and robust.
+  \item End-game detection and reporting are correct.
+\end{itemize}
+
+\section{Conclusion}
+This assignment demonstrates how adversarial reasoning can be implemented in practice using Minimax. The final agent is correct, optimal under perfect play, and interactive for a human user. Optional enhancements (alpha-beta pruning, move metrics, user choice of starting player) were included to improve performance and usability.
+
+\section*{Files Provided}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{src/game.py}, \texttt{src/minimax.py}, \texttt{src/cli.py}
+  \item \texttt{tests/test_minimax.py}
+  \item \texttt{README.md}
+\end{itemize}
+
+\end{document}
